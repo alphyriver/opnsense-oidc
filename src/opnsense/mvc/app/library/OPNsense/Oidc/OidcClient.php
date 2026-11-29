@@ -83,6 +83,10 @@ class OidcClient extends OpenIDConnectClient
         $redirectUrl = $auth->oidcRedirectUrl
             ?: "{$this->request->getScheme()}://{$this->request->getHeader('HOST')}{$callback}";
         $this->setRedirectURL($redirectUrl);
+
+        if (!empty($auth->oidcDisableRequestObject)) {
+            $this->setJwtSecuredAuthorizationRequest(false);
+        }
     }
 
     /**
