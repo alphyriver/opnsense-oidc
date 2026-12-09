@@ -34,6 +34,7 @@ final class OidcDisableRequestObjectTest extends TestCase
             'issuer' => 'https://idp.example.com',
             'authorization_endpoint' => 'https://idp.example.com/authorize',
             'request_parameter_supported' => true,
+            'pushed_authorization_request_endpoint' => false,
         ]);
         $client->setJwtSecuredAuthorizationRequest(false);
 
@@ -43,3 +44,6 @@ final class OidcDisableRequestObjectTest extends TestCase
         parse_str((string)parse_url($client->redirectedTo, PHP_URL_QUERY), $query);
         $this->assertArrayNotHasKey('request', $query);
         $this->assertSame('client-id', $query['client_id'] ?? null);
+        $this->assertSame('S256', $query['code_challenge_method'] ?? null);
+    }
+}
