@@ -41,6 +41,7 @@ class OIDC extends Local implements IAuthConnector
     public $oidcClientSecret = null;
     public $oidcCreateUsers = false;
     public $oidcStrictBinding = true;
+    public $oidcDisableRequestObject = false;
     public $oidcUsernameClaim = 'preferred_username';
     public $oidcGroupClaim = null;
     public $oidcDefaultGroups = [];
@@ -88,6 +89,7 @@ class OIDC extends Local implements IAuthConnector
             'oidc_redirect_url' => 'oidcRedirectUrl',
             'oidc_icon_url' => 'oidcIconUrl',
             'oidc_create_users' => 'oidcCreateUsers',
+            'oidc_disable_request_object' => 'oidcDisableRequestObject',
             'oidc_username_claim' => 'oidcUsernameClaim',
             'oidc_group_claim' => 'oidcGroupClaim',
         ];
@@ -174,6 +176,16 @@ class OIDC extends Local implements IAuthConnector
                 ),
                 'type' => 'checkbox',
                 'default' => '1',
+                'validate' => fn($value) => [],
+            ],
+            'oidc_disable_request_object' => [
+                'name' => gettext('Disable signed Request Objects'),
+                'help' => gettext(
+                    'Disable RFC 9101 JWT-Secured Authorization Requests (JAR). Enable this for ' .
+                    'providers such as Pocket ID that advertise request_parameter_supported in ' .
+                    'discovery metadata but only accept unsigned (alg: none) requests rather than HS256-signed JWTs.'
+                ),
+                'type' => 'checkbox',
                 'validate' => fn($value) => [],
             ],
             'oidc_default_groups' => [

@@ -104,13 +104,14 @@ provider:
 | Property | Value |
 |----------|-------|
 | Public Client | false |
-| PKCE | false |
+| PKCE | true |
 | Requires Re-Authentication| false |
 
 client (opnsense):
 | Setting | Value | 
 |---------|-------|
 | Username claim | `preferred_username` |
+| Disable signed Request Objects | checked |
 
 ### Authentik
 provider (Authentik → *Applications → Providers → OAuth2/OpenID*):
