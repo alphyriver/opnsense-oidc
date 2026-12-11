@@ -4,6 +4,14 @@ All notable changes are recorded here. From the next release onward this file is
 maintained automatically by [release-please](https://github.com/googleapis/release-please)
 from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.0](https://github.com/alphyriver/opnsense-oidc/compare/v1.0.2...v1.1.0) (2026-12-11)
+
+
+### Features
+
+* add option to disable signed Request Objects for Pocket ID ([99e47c3](https://github.com/alphyriver/opnsense-oidc/commit/99e47c33bcd36b8d7b44168ba171f7e44f9aa7ac))
+* add option to disable signed Request Objects for Pocket ID ([cd778cc](https://github.com/alphyriver/opnsense-oidc/commit/cd778cc382e070bc5b55cddd3045f3bc50168559))
+
 ## [1.0.2](https://github.com/alphyriver/opnsense-oidc/compare/v1.0.1...v1.0.2) (2026-09-30)
 
 
