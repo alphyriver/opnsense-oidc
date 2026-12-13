@@ -44,6 +44,7 @@ class OIDC extends Local implements IAuthConnector
     public $oidcDisableRequestObject = false;
     public $oidcUsernameClaim = 'preferred_username';
     public $oidcGroupClaim = null;
+    public $oidcRequiredGroup = null;
     public $oidcDefaultGroups = [];
     public $oidcScopes = [
         'openid',
@@ -92,6 +93,7 @@ class OIDC extends Local implements IAuthConnector
             'oidc_disable_request_object' => 'oidcDisableRequestObject',
             'oidc_username_claim' => 'oidcUsernameClaim',
             'oidc_group_claim' => 'oidcGroupClaim',
+            'oidc_required_group' => 'oidcRequiredGroup',
         ];
 
         // >> map properties 1-on-1
@@ -202,6 +204,15 @@ class OIDC extends Local implements IAuthConnector
                     'groups named in the claim that exist locally are added, and groups not in the claim ' .
                     '(other than the Default groups above) are removed — the provider is authoritative. ' .
                     'Leave blank to disable group synchronization. Group names are matched case-insensitively.'
+                ),
+                'type' => 'text',
+                'validate' => fn($value) => [],
+            ],
+            'oidc_required_group' => [
+                'name' => gettext('Required group'),
+                'help' => gettext(
+                    'Require an exact group value in the verified ID token before login or account creation. ' .
+                    'Uses the configured Group claim name, or groups when it is blank.'
                 ),
                 'type' => 'text',
                 'validate' => fn($value) => [],
