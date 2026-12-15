@@ -254,6 +254,23 @@ class AuthController extends ApiControllerBase
         }
         $verified = ($subject !== '' && $issuer !== '');
 
+        $requiredGroup = trim((string)$auth->oidcRequiredGroup);
+        if ($requiredGroup !== '') {
+            $claim = trim((string)$auth->oidcGroupClaim) ?: 'groups';
+            $verifiedGroups = null;
+            if ($verified) {
+                try {
+                    $verifiedGroups = $this->oidcClient->getVerifiedClaims($claim);
+                } catch (\Exception $e) {
+                    // Missing or unreadable ID token claims cannot authorize access.
+                }
+            }
+            if (!is_array($verifiedGroups) || !in_array($requiredGroup, $verifiedGroups, true)) {
+                $this->response->setStatusCode(403, "Required group missing");
+                return "This identity is not authorized to use this authentication provider.";
+            }
+        }
+
         $links         = new AccountLinks();
         $boundUsername = $verified ? $links->findUsername($issuer, $subject) : null;
         $boundUser     = $boundUsername !== null ? $this->findLocalUserByName($boundUsername) : false;
