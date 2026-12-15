@@ -1,0 +1,35 @@
+name: 🏷️ PR title
+
+# Squash merges use the PR title as the commit subject on main (repo setting:
+# squash_merge_commit_title = PR_TITLE), and release-please reads only those
+# subjects. A title that isn't a Conventional Commit is skipped silently
+# ("commit could not be parsed"), so the change ships in no release. PR #28 hit
+# exactly that. This check fails the PR before merge instead.
+#
+# Allowed types are the ones release-please's changelog knows. feat/fix/perf/
+# revert/deps (and any `!` breaking change) cut a release; the rest parse fine
+# but don't. Code that ships in the package should therefore be feat or fix.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the title is a Conventional Commit
+        env:
+          # Through env, never inlined into the script: the title is untrusted.
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|perf|revert|deps|docs|style|chore|refactor|test|build|ci'
+          pattern="^(${types})(\([a-z0-9._/-]+\))?!?: [^[:space:]].*$"
+          if printf '%s' "$TITLE" | grep -Eq "$pattern"; then
+            echo "OK: $TITLE"
+            exit 0
+          fi
+          echo "::error title=PR title is not a Conventional Commit::Got: \"$TITLE\". Expected: <type>[(scope)][!]: <subject>, type one of: ${types//|/, }. Example: feat(auth): require a verified ID token group"
+          exit 1
