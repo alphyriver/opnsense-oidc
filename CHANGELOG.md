@@ -4,6 +4,13 @@ All notable changes are recorded here. From the next release onward this file is
 maintained automatically by [release-please](https://github.com/googleapis/release-please)
 from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.2.0](https://github.com/alphyriver/opnsense-oidc/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+
+### Features
+
+* require a verified ID token group for OIDC login ([1821e6b](https://github.com/alphyriver/opnsense-oidc/commit/1821e6bef202e4c292add05fc23efb8d8d93600c))
+
 ## [1.1.0](https://github.com/alphyriver/opnsense-oidc/compare/v1.0.2...v1.1.0) (2026-12-11)
 
 
